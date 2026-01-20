@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lidiku - Cemilan Legendaris Masa SD</title>
+    
+    <meta name="description" content="Lidiku: Cemilan lidi legendaris yang renyah dan lezat. Nostalgia masa SD dengan varian rasa kekinian. Soft, Sweet and Fresh!">
+    <meta name="keywords" content="Lidiku, lidi-lidian, jajanan SD, cemilan nostalgia, lidi pedas, snack indonesia">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (COLOR PALETTE)  --- */
+        :root {
+            --primary-yellow: #FFD700; /* Kuning cerah dari logo */
+            --accent-red: #FF4136;     /* Merah cabai/pedas */
+            --accent-green: #2ECC40;   /* Hijau muda/fresh */
+            --text-dark: #111111;      /* Hitam outline/teks */
+            --text-light: #ffffff;
+            --bg-off-white: #fffdf5;
+            --font-heading: 'Fredoka', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* --- GLOBAL RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-off-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: white;
+            box-shadow: 0 4px 0 #c0392b; /* 3D effect */
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #c0392b;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-yellow);
+            color: var(--text-dark);
+            box-shadow: 0 4px 0 #d4b100;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #d4b100;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Dekorasi bawah judul agar tidak kaku */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--primary-yellow);
+            margin: 10px auto 0;
+            border-radius: 10px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: var(--primary-yellow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            /* Fallback jika gambar logo gagal load - Styling sesuai logo asli */
+            font-family: 'Fredoka', cursive;
+            font-size: 2rem;
+            color: var(--primary-yellow);
+            -webkit-text-stroke: 1.5px black; /* Outline hitam */
+            background: black;
+            padding: 5px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .logo-img {
+            height: 50px; /* Sesuaikan ukuran logo */
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 80px 0;
+            background: radial-gradient(circle, #fffeba 0%, #fff 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background shapes decoration */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-yellow);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-red);
+        }
+
+        .subheadline {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #555;
+            font-style: italic; /* Nostalgic feel */
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            transform: rotate(-5deg); /* Playful angle */
+            box-shadow: 20px 20px 0 var(--primary-yellow);
+            border: 4px solid var(--text-dark);
+        }
+
+        /* --- ABOUT PRODUCT --- */
+        .about {
+            padding: 80px 0;
+            text-align: center;
+            background-color: white;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--bg-off-white);
+            transition: transform 0.3s;
+            border: 2px dashed var(--primary-yellow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: #fff;
+            border-style: solid;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-red);
+            margin-bottom: 20px;
+        }
+
+        /* --- VARIANTS SECTION --- */
+        .variants {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .variant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .variant-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .variant-card:hover {
+            transform: scale(1.02);
+        }
+
+        .variant-img {
+            height: 250px;
+            width: 100%;
+            background-color: #ddd; /* Placeholder color */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            overflow: hidden;
+        }
+        
+        .variant-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .variant-info {
+            padding: 20px;
+        }
+
+        /* Color Coding Tags based on brief  */
+        .tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .tag-red { background-color: var(--accent-red); }
+        .tag-yellow { background-color: #f39c12; }
+        .tag-green { background-color: var(--accent-green); }
+
+        /* --- INGREDIENTS SECTION --- */
+        .ingredients {
+            padding: 80px 0;
+            background-color: var(--accent-green);
+            color: white;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 0h2v2H5V1zm4 0h2v2H9V1z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .ingredients h2 { color: white; }
+        .ingredients .section-title::after { background: white; }
+
+        .ingredients-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ingredient-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- NOSTALGIA SECTION --- */
+        .nostalgia {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/img/nostalgia-bg.jpg');
+            background-size: cover;
+            background-attachment: fixed; /* Parallax effect */
+            background-position: center;
+            text-align: center;
+            color: white;
+        }
+
+        .nostalgia h2 { color: var(--primary-yellow); font-size: 3rem; }
+        .nostalgia p { font-size: 1.2rem; max-width: 800px; margin: 20px auto; }
+        .nostalgia .section-title::after { background: var(--accent-red); }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .distribution-info {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo h3 { color: var(--primary-yellow); margin-bottom: 10px; }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-yellow);
+            color: var(--text-dark);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--primary-yellow);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo-text">
+                Lidi ku
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#variants">Varian</a></li>
+                <li><a href="#ingredients">Komposisi</a></li>
+                <li><a href="#contact">Pesan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Cemilan Legendaris dari <br><span>Masa SD-mu!</span></h1>
+                <p class="subheadline">"Cemilan asik untuk anak-anak, rasa nostalgia untuk dewasa"</p>
+                
+                <div class="hero-buttons">
+                    <a href="#cta" class="btn btn-primary">Pesan Sekarang</a>
+                    <a href="#variants" class="btn btn-secondary">Lihat Varian</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/img/produk-hero.png" alt="Lidiku Stick Snack">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Kenapa Lidiku?</h2>
+            <p>Cemilan renyah berbentuk menyerupai lidi yang terbuat dari tepung pilihan, disajikan dengan aneka varian bumbu rasa yang lezat. </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-utensils feature-icon"></i>
+                    <h3>Renyah & Lezat</h3>
+                    <p>Tekstur yang garing bikin ga bisa berhenti ngunyah.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star feature-icon"></i>
+                    <h3>Bahan Pilihan</h3>
+                    <p>Dibuat dari tepung protein tinggi berkualitas.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-grin-tongue-wink feature-icon"></i>
+                    <h3>Soft, Sweet, Fresh</h3>
+                    <p>Sensasi rasa yang unik dan menyenangkan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="variants" class="variants">
+        <div class="container">
+            <h2 class="section-title">Pilih Warnamu!</h2>
+            <div class="variant-grid">
+                <div class="variant-card">
+                    <div class="variant-img">
+                         <img src="assets/img/produk-hero.png" alt="Varian Merah">
+                    </div>
+                    <div class="variant-info">
+                        <span class="tag tag-red">BEST SELLER</span>
+                        <h3>Si Merah Membara</h3>
+                        <p>Rasa pedas bubuk cabai asli yang bikin melek dan semangat!</p>
+                    </div>
+                </div>
+
+                <div class="variant-card">
+                    <div class="variant-img">
+                        <img src="assets/img/gurih.png" alt="Varian Kuning">
+                    </div>
+                    <div class="variant-info">
+                        <span class="tag tag-yellow">FAVORIT ANAK</span>
+                        <h3>Si Kuning Gurih</h3>
+                        <p>Rasa original yang asin gurih, favorit semua kalangan.</p>
+                    </div>
+                </div>
+
+                <div class="variant-card">
+                    <div class="variant-img">
+                        <img src="assets/img/hijau.png" alt="Varian Hijau">
+                    </div>
+                    <div class="variant-info">
+                        <span class="tag tag-green">FRESH</span>
+                        <h3>Si Hijau Asik</h3>
+                        <p>Sensasi rasa unik yang fresh dan bikin nagih.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ingredients" class="ingredients">
+        <div class="container">
+            <h2 class="section-title">Terbuat dari Bahan Berkualitas</h2>
+            <div class="ingredients-content">
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Tepung Terigu Protein Tinggi</div>
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Tepung Sagu</div>
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Putih Telur</div>
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Baking Powder</div>
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Minyak Goreng</div>
+                <div class="ingredient-item"><i class="fas fa-check-circle"></i> Bubuk Cabai</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nostalgia" class="nostalgia">
+        <div class="container">
+            <h2>Ingat Masa Kecilmu?</h2>
+            <p>Ingat waktu istirahat sekolah, lari ke kantin demi sebungkus lidi-lidian? Lidiku hadir untuk membawa kembali kenangan manis itu. Bukan cuma jajanan, ini adalah mesin waktu!</p>
+            <a href="#cta" class="btn btn-secondary">Beli & Bernostalgia</a>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="container" id="contact">
+            <h2 class="section-title">Siap Mencoba?</h2>
+            <p>Dapatkan Lidiku sekarang juga!</p>
+            <br>
+            <a href="https://instagram.com" target="_blank" class="btn btn-primary"><i class="fab fa-instagram"></i> Pesan via Instagram</a>
+            
+            <div class="distribution-info">
+                <i class="fas fa-store"></i>
+                <p>Mudah ditemukan dan tersedia banyak di pasaran </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Lidiku</h3>
+                    <p>Soft, Sweet and Fresh.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Hubungi Kami</h4>
+                    <p>Email: hello@lidiku.com</p>
+                    <p>WhatsApp: 0812-3456-7890</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Lidiku Snack. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Simple Scroll Animation (Fade In)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation style initially
+        document.querySelectorAll('.feature-card, .variant-card, .section-title').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "all 0.6s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
